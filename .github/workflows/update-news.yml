@@ -19,7 +19,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v5
+        # v6.0.3+ initialises SHA-256 repositories correctly. Older releases
+        # (v5 and below) create a SHA-1 repo and fail with
+        # "mismatched algorithms: client sha1; server sha256".
+        uses: actions/checkout@v7
         with:
           # Scheduled/dispatched runs can carry a stale github.sha after a
           # manual upload, force-push, or branch rewrite. Always check out the
