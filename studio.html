@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ta" data-lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c12">
+  <meta name="description" content="ON Studio — a full-screen news anchor page built for live streaming to YouTube and other platforms.">
+  <meta name="robots" content="noindex">
+  <title>ON Studio — Live anchor</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/studio.css">
+</head>
+<body class="studio-body">
+
+  <main class="studio-screen" id="studioScreen" aria-label="ON live news studio">
+    <div class="studio-room" aria-hidden="true">
+      <span class="studio-glow studio-glow-a"></span>
+      <span class="studio-glow studio-glow-b"></span>
+      <span class="studio-floor"></span>
+      <span class="studio-grid"></span>
+    </div>
+
+    <!-- Right-side broadcast screen. It sits behind the presenter, so the
+         anchor walks in front of it like a real studio wall display. -->
+    <aside class="studio-wall-screen" id="studioWallScreen" aria-hidden="true">
+      <span class="screen-glow"></span>
+      <div class="screen-bezel">
+        <div class="screen-panel">
+          <div class="screen-chrome">
+            <span class="screen-live"><span class="live-dot"></span>LIVE</span>
+            <span class="screen-source" id="screenSource">ON Newsroom</span>
+            <span class="screen-index" id="screenIndex">01</span>
+          </div>
+          <figure class="screen-media">
+            <img class="screen-image" id="screenImage" alt="" decoding="async" referrerpolicy="no-referrer">
+            <span class="screen-fallback">
+              <span class="screen-glyph" id="screenGlyph">O</span>
+              <span class="screen-wordmark">ON</span>
+              <span class="screen-caption">LIVE NEWS</span>
+            </span>
+            <span class="screen-scan" aria-hidden="true"></span>
+            <span class="screen-glare" aria-hidden="true"></span>
+          </figure>
+          <div class="screen-footer">
+            <span>ON Studio</span>
+            <span class="screen-footer-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- The anchor module looks these ids up by name. -->
+    <div class="anchor-stage studio-stage" id="anchorStage">
+      <div class="orb-stage anchor-fallback" id="anchorFallback" aria-hidden="true">
+        <span class="orb-ring orb-ring-1"></span>
+        <span class="orb-ring orb-ring-2"></span>
+        <span class="orb-ring orb-ring-3"></span>
+        <span class="orb-core">
+          <span class="orb-eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </span>
+      </div>
+      <canvas class="anchor-canvas" id="anchorCanvas" aria-hidden="true" hidden></canvas>
+      <div class="anchor-loader" id="anchorLoader" hidden>
+        <span class="anchor-loader-ring" aria-hidden="true"></span>
+        <span class="anchor-loader-text" id="anchorLoaderText">Loading anchor…</span>
+      </div>
+      <button type="button" class="anchor-cta" id="anchorCta" hidden>
+        <span class="anchor-cta-dot" aria-hidden="true"></span>
+        <span>Start the broadcast</span>
+      </button>
+    </div>
+
+    <div class="studio-vignette" aria-hidden="true"></div>
+
+    <!-- Top bar -->
+    <header class="studio-topbar">
+      <div class="studio-brand">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span class="studio-brand-text">
+          <strong>ON</strong>
+          <small>நேரலை செய்திகள்</small>
+        </span>
+        <span class="studio-live" id="studioLive">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span>LIVE</span>
+        </span>
+        <span class="studio-lang-pill" id="studioLangPill">ON தமிழ்</span>
+      </div>
+      <div class="studio-meta">
+        <span class="studio-clock" id="studioClock">--:--:--</span>
+        <span class="studio-date" id="studioDate"></span>
+      </div>
+    </header>
+
+    <!-- Lower third -->
+    <section class="studio-lower-third" id="studioLowerThird" aria-live="polite">
+      <div class="lt-accent" aria-hidden="true"></div>
+      <div class="lt-body">
+        <div class="lt-kicker">
+          <span class="lt-source" id="ltSource">ON Newsroom</span>
+          <span class="lt-sep" aria-hidden="true">·</span>
+          <span class="lt-tag" id="ltTag">முதன்மைச் செய்தி</span>
+        </div>
+        <h1 class="lt-headline" id="ltHeadline">செய்திகள் தயாராகின்றன…</h1>
+        <p class="lt-summary" id="ltSummary"></p>
+        <div class="lt-progress" aria-hidden="true"><span id="ltProgress"></span></div>
+      </div>
+      <div class="lt-index" id="ltIndex" aria-hidden="true">01</div>
+    </section>
+
+    <!-- Next up -->
+    <aside class="studio-next" id="studioNext" aria-hidden="true">
+      <span class="next-label">NEXT</span>
+      <p class="next-title" id="nextTitle"></p>
+    </aside>
+
+    <!-- Ticker -->
+    <footer class="studio-ticker">
+      <span class="ticker-label">ON</span>
+      <div class="ticker-track"><span class="ticker-run" id="tickerRun"></span></div>
+    </footer>
+
+    <!-- Subtitles. The current spoken chunk appears here while the anchor is
+         reading; it is text-only and never receives pointer events. -->
+    <p class="studio-subtitle" id="studioSubtitle" aria-live="off"></p>
+
+    <div class="studio-watermark" aria-hidden="true">ON · LIVE</div>
+
+    <!-- Studio background music. Preload stays off so the 16 MB file is only
+         fetched when the broadcast actually starts. -->
+    <audio class="studio-bgm" id="studioBgm" src="assets/on_news_bgm.flac" loop preload="none" aria-hidden="true"></audio>
+
+    <!-- Click-to-start curtain -->
+    <div class="studio-start" id="studioStart">
+      <div class="start-card">
+        <span class="start-mark" aria-hidden="true">ON</span>
+        <h2>ON Studio</h2>
+        <p id="startHint">Click to start the live broadcast. Audio needs one tap the first time.</p>
+        <button type="button" class="start-btn" id="startBtn">
+          <span class="start-dot" aria-hidden="true"></span>
+          Go live
+        </button>
+      </div>
+    </div>
+
+    <!-- Hidden controls -->
+    <section class="studio-controls" id="studioControls" hidden aria-label="Studio controls">
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlLang">Language</label>
+        <select class="ctrl-select" id="ctrlLang"></select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlShot">Shot</label>
+        <select class="ctrl-select" id="ctrlShot">
+          <option value="wide">Wide (full body)</option>
+          <option value="medium">Medium</option>
+          <option value="close">Close</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlScene">Scene</label>
+        <select class="ctrl-select" id="ctrlScene">
+          <option value="newsroom">Newsroom</option>
+          <option value="amber">Amber desk</option>
+          <option value="teal">Teal studio</option>
+          <option value="midnight">Midnight</option>
+          <option value="crimson">Crimson</option>
+          <option value="graphite">Graphite</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlVoice">Voice</label>
+        <select class="ctrl-select ctrl-voice" id="ctrlVoice"></select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlPace">Speech pace</label>
+        <select class="ctrl-select" id="ctrlPace"></select>
+      </div>
+      <div class="ctrl-group ctrl-volume">
+        <label class="ctrl-label" for="ctrlSpeechVolume">Speech volume <span class="ctrl-value" id="ctrlSpeechVolumeValue">100%</span></label>
+        <input type="range" class="ctrl-range" id="ctrlSpeechVolume" min="0" max="1" step="0.05" value="1" aria-label="Speech volume">
+      </div>
+      <div class="ctrl-group ctrl-volume">
+        <label class="ctrl-label" for="ctrlMusicVolume">Music volume <span class="ctrl-value" id="ctrlMusicVolumeValue">30%</span></label>
+        <input type="range" class="ctrl-range" id="ctrlMusicVolume" min="0" max="1" step="0.05" value="0.3" aria-label="Music volume">
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Voice check</span>
+        <button type="button" class="ctrl-btn" id="ctrlTestVoice">Test voice</button>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlModelSize">Model size</label>
+        <select class="ctrl-select" id="ctrlModelSize">
+          <option value="small">Small · 85%</option>
+          <option value="medium">Standard · 100%</option>
+          <option value="large">Large · 115%</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlModelAlign">Model align</label>
+        <select class="ctrl-select" id="ctrlModelAlign">
+          <option value="left">Left</option>
+          <option value="center">Centre</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlModelLevel">Model level</label>
+        <select class="ctrl-select" id="ctrlModelLevel">
+          <option value="low">Lower</option>
+          <option value="normal">Standard</option>
+          <option value="high">Raised</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlCardSize">Card size</label>
+        <select class="ctrl-select" id="ctrlCardSize">
+          <option value="compact">Compact</option>
+          <option value="standard">Standard</option>
+          <option value="wide">Wide</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlCardAlign">Card align</label>
+        <select class="ctrl-select" id="ctrlCardAlign">
+          <option value="left">Left</option>
+          <option value="center">Centre</option>
+          <option value="right">Right</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <label class="ctrl-label" for="ctrlCardLevel">Card level</label>
+        <select class="ctrl-select" id="ctrlCardLevel">
+          <option value="low">Lower</option>
+          <option value="normal">Standard</option>
+          <option value="high">Raised</option>
+        </select>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">Action</span>
+        <div class="ctrl-actions" id="ctrlActions"></div>
+      </div>
+      <div class="ctrl-group ctrl-toggles">
+        <label class="ctrl-toggle"><input type="checkbox" id="ctrlAuto" checked> Auto actions</label>
+        <label class="ctrl-toggle"><input type="checkbox" id="ctrlGreen"> Green screen</label>
+        <label class="ctrl-toggle"><input type="checkbox" id="ctrlAutoAdvance" checked> Auto advance</label>
+        <label class="ctrl-toggle"><input type="checkbox" id="ctrlImages" checked> Wall screen photos</label>
+        <label class="ctrl-toggle"><input type="checkbox" id="ctrlMusic" checked> Background music</label>
+      </div>
+      <div class="ctrl-group ctrl-playback">
+        <button type="button" class="ctrl-btn" id="ctrlPlay">Pause</button>
+        <button type="button" class="ctrl-btn" id="ctrlSkip">Next story</button>
+        <button type="button" class="ctrl-btn ctrl-ghost" id="ctrlHide">Hide</button>
+      </div>
+      <p class="ctrl-hint">Click the studio for controls · <kbd>G</kbd> green · <kbd>Space</kbd> pause · <kbd>M</kbd> music · <kbd>H</kbd> hide</p>
+    </section>
+
+    <div class="studio-status" id="studioStatus" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="assets/languages.js"></script>
+  <script type="module" src="assets/studio.js"></script>
+</body>
+</html>

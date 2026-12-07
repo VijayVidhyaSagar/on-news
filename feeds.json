@@ -1,0 +1,387 @@
+{
+  "languages": {
+    "ta": {
+      "label": "தமிழ்",
+      "englishLabel": "Tamil",
+      "locale": "ta-IN",
+      "feeds": [
+        {
+          "id": "bbc-tamil",
+          "name": "BBC Tamil",
+          "feed": "https://feeds.bbci.co.uk/tamil/rss.xml",
+          "homepage": "https://www.bbc.com/tamil",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "puthiya-thalaimurai",
+          "name": "புதிய தலைமுறை",
+          "feed": "https://www.puthiyathalaimurai.com/feed",
+          "homepage": "https://www.puthiyathalaimurai.com",
+          "accent": "#e05a2b"
+        },
+        {
+          "id": "news18-tamil",
+          "name": "News18 தமிழ்",
+          "feed": "https://tamil.news18.com/commonfeeds/v1/tam/rss/latest.xml",
+          "homepage": "https://tamil.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "oneindia-tamil",
+          "name": "OneIndia தமிழ்",
+          "feed": "https://tamil.oneindia.com/rss/tamil-news-fb.xml",
+          "homepage": "https://tamil.oneindia.com",
+          "accent": "#246b5a"
+        },
+        {
+          "id": "daily-thanthi",
+          "name": "தினம் தந்தி",
+          "feed": "https://dailythanthi.com/feed",
+          "homepage": "https://www.dailythanthi.com",
+          "accent": "#8a2be2"
+        },
+        {
+          "id": "google-news-tamil",
+          "name": "Google News தமிழ்",
+          "feed": "https://news.google.com/rss?hl=ta&gl=IN&ceid=IN:ta",
+          "homepage": "https://news.google.com",
+          "accent": "#4285f4",
+          "useDescription": false
+        }
+      ]
+    },
+    "en": {
+      "label": "English",
+      "englishLabel": "English",
+      "locale": "en-IN",
+      "feeds": [
+        {
+          "id": "bbc-world",
+          "name": "BBC World",
+          "feed": "https://feeds.bbci.co.uk/news/world/rss.xml",
+          "homepage": "https://www.bbc.com/news/world",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "guardian-world",
+          "name": "The Guardian",
+          "feed": "https://www.theguardian.com/world/rss",
+          "homepage": "https://www.theguardian.com/world",
+          "accent": "#052962"
+        },
+        {
+          "id": "npr",
+          "name": "NPR",
+          "feed": "https://feeds.npr.org/1001/rss.xml",
+          "homepage": "https://www.npr.org",
+          "accent": "#e11d48"
+        },
+        {
+          "id": "the-hindu",
+          "name": "The Hindu",
+          "feed": "https://www.thehindu.com/news/national/feeder/default.rss",
+          "homepage": "https://www.thehindu.com",
+          "accent": "#1d4ed8"
+        },
+        {
+          "id": "indian-express",
+          "name": "Indian Express",
+          "feed": "https://indianexpress.com/section/india/feed/",
+          "homepage": "https://indianexpress.com",
+          "accent": "#0f766e"
+        },
+        {
+          "id": "al-jazeera",
+          "name": "Al Jazeera",
+          "feed": "https://www.aljazeera.com/xml/rss/all.xml",
+          "homepage": "https://www.aljazeera.com",
+          "accent": "#d97706"
+        },
+        {
+          "id": "google-news-world",
+          "name": "Google News",
+          "feed": "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
+          "homepage": "https://news.google.com",
+          "accent": "#4285f4",
+          "useDescription": false
+        }
+      ]
+    },
+    "hi": {
+      "label": "हिन्दी",
+      "englishLabel": "Hindi",
+      "locale": "hi-IN",
+      "feeds": [
+        {
+          "id": "bbc-hindi",
+          "name": "BBC Hindi",
+          "feed": "https://feeds.bbci.co.uk/hindi/rss.xml",
+          "homepage": "https://www.bbc.com/hindi",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "ndtv-hindi",
+          "name": "NDTV India",
+          "feed": "https://feeds.feedburner.com/ndtvkhabar-latest",
+          "homepage": "https://ndtv.in",
+          "accent": "#e11d48"
+        },
+        {
+          "id": "aaj-tak",
+          "name": "Aaj Tak",
+          "feed": "https://www.aajtak.in/rssfeeds/?id=home",
+          "homepage": "https://www.aajtak.in",
+          "accent": "#d62828"
+        },
+        {
+          "id": "news18-hindi",
+          "name": "News18 हिन्दी",
+          "feed": "https://hindi.news18.com/commonfeeds/v1/hin/rss/latest.xml",
+          "homepage": "https://hindi.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "amar-ujala",
+          "name": "अमर उजाला",
+          "feed": "https://www.amarujala.com/rss/breaking-news.xml",
+          "homepage": "https://www.amarujala.com",
+          "accent": "#b4371f"
+        },
+        {
+          "id": "google-news-hindi",
+          "name": "Google News हिन्दी",
+          "feed": "https://news.google.com/rss?hl=hi&gl=IN&ceid=IN:hi",
+          "homepage": "https://news.google.com",
+          "accent": "#4285f4",
+          "useDescription": false
+        }
+      ]
+    },
+    "te": {
+      "label": "తెలుగు",
+      "englishLabel": "Telugu",
+      "locale": "te-IN",
+      "feeds": [
+        {
+          "id": "bbc-telugu",
+          "name": "BBC Telugu",
+          "feed": "https://feeds.bbci.co.uk/telugu/rss.xml",
+          "homepage": "https://www.bbc.com/telugu",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "news18-telugu",
+          "name": "News18 తెలుగు",
+          "feed": "https://telugu.news18.com/commonfeeds/v1/tel/rss/latest.xml",
+          "homepage": "https://telugu.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "oneindia-telugu",
+          "name": "OneIndia తెలుగు",
+          "feed": "https://telugu.oneindia.com/rss/telugu-news-fb.xml",
+          "homepage": "https://telugu.oneindia.com",
+          "accent": "#0f766e"
+        },
+        {
+          "id": "10tv",
+          "name": "10TV",
+          "feed": "https://www.10tv.in/rss",
+          "homepage": "https://www.10tv.in",
+          "accent": "#b91c1c"
+        },
+        {
+          "id": "tv9-telugu",
+          "name": "TV9 తెలుగు",
+          "feed": "https://tv9telugu.com/feed/",
+          "homepage": "https://tv9telugu.com",
+          "accent": "#1d4ed8"
+        },
+        {
+          "id": "nt-news",
+          "name": "NT News",
+          "feed": "https://ntnews.com/rss",
+          "homepage": "https://ntnews.com",
+          "accent": "#d97706"
+        }
+      ]
+    },
+    "ml": {
+      "label": "മലയാളം",
+      "englishLabel": "Malayalam",
+      "locale": "ml-IN",
+      "feeds": [
+        {
+          "id": "news18-malayalam",
+          "name": "News18 മലയാളം",
+          "feed": "https://malayalam.news18.com/commonfeeds/v1/mal/rss/latest.xml",
+          "homepage": "https://malayalam.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "oneindia-malayalam",
+          "name": "OneIndia മലയാളം",
+          "feed": "https://malayalam.oneindia.com/rss/malayalam-news-fb.xml",
+          "homepage": "https://malayalam.oneindia.com",
+          "accent": "#0f766e"
+        },
+        {
+          "id": "asianet-news",
+          "name": "Asianet News",
+          "feed": "https://www.asianetnews.com/rss",
+          "homepage": "https://www.asianetnews.com",
+          "accent": "#b91c1c"
+        },
+        {
+          "id": "mathrubhumi",
+          "name": "Mathrubhumi",
+          "feed": "https://www.mathrubhumi.com/rss/news",
+          "homepage": "https://www.mathrubhumi.com",
+          "accent": "#1d4ed8"
+        },
+        {
+          "id": "twentyfour",
+          "name": "Twentyfour",
+          "feed": "https://www.twentyfournews.com/feed/",
+          "homepage": "https://www.twentyfournews.com",
+          "accent": "#d97706"
+        }
+      ]
+    },
+    "kn": {
+      "label": "ಕನ್ನಡ",
+      "englishLabel": "Kannada",
+      "locale": "kn-IN",
+      "feeds": [
+        {
+          "id": "news18-kannada",
+          "name": "News18 ಕನ್ನಡ",
+          "feed": "https://kannada.news18.com/commonfeeds/v1/kan/rss/latest.xml",
+          "homepage": "https://kannada.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "oneindia-kannada",
+          "name": "OneIndia ಕನ್ನಡ",
+          "feed": "https://kannada.oneindia.com/rss/kannada-news-fb.xml",
+          "homepage": "https://kannada.oneindia.com",
+          "accent": "#0f766e"
+        },
+        {
+          "id": "prajavani",
+          "name": "Prajavani",
+          "feed": "https://www.prajavani.net/feed",
+          "homepage": "https://www.prajavani.net",
+          "accent": "#b91c1c"
+        },
+        {
+          "id": "tv9-kannada",
+          "name": "TV9 ಕನ್ನಡ",
+          "feed": "https://tv9kannada.com/feed/",
+          "homepage": "https://tv9kannada.com",
+          "accent": "#1d4ed8"
+        },
+        {
+          "id": "public-tv",
+          "name": "Public TV",
+          "feed": "https://publictv.in/feed/",
+          "homepage": "https://publictv.in",
+          "accent": "#d97706"
+        },
+        {
+          "id": "prajapragathi",
+          "name": "Prajapragathi",
+          "feed": "https://prajapragathi.com/feed/",
+          "homepage": "https://prajapragathi.com",
+          "accent": "#7c3aed"
+        }
+      ]
+    },
+    "bn": {
+      "label": "বাংলা",
+      "englishLabel": "Bengali",
+      "locale": "bn-IN",
+      "feeds": [
+        {
+          "id": "bbc-bengali",
+          "name": "BBC Bengali",
+          "feed": "https://feeds.bbci.co.uk/bengali/rss.xml",
+          "homepage": "https://www.bbc.com/bengali",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "news18-bengali",
+          "name": "News18 বাংলা",
+          "feed": "https://bengali.news18.com/commonfeeds/v1/ben/rss/latest.xml",
+          "homepage": "https://bengali.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "google-news-bengali",
+          "name": "Google News বাংলা",
+          "feed": "https://news.google.com/rss?hl=bn&gl=IN&ceid=IN:bn",
+          "homepage": "https://news.google.com",
+          "accent": "#4285f4",
+          "useDescription": false
+        },
+        {
+          "id": "sangbad-pratidin",
+          "name": "Sangbad Pratidin",
+          "feed": "https://www.sangbadpratidin.in/feed/",
+          "homepage": "https://www.sangbadpratidin.in",
+          "accent": "#b91c1c"
+        },
+        {
+          "id": "tv9-bangla",
+          "name": "TV9 বাংলা",
+          "feed": "https://tv9bangla.com/feed/",
+          "homepage": "https://tv9bangla.com",
+          "accent": "#1d4ed8"
+        }
+      ]
+    },
+    "mr": {
+      "label": "मराठी",
+      "englishLabel": "Marathi",
+      "locale": "mr-IN",
+      "feeds": [
+        {
+          "id": "bbc-marathi",
+          "name": "BBC Marathi",
+          "feed": "https://feeds.bbci.co.uk/marathi/rss.xml",
+          "homepage": "https://www.bbc.com/marathi",
+          "accent": "#c73a2b"
+        },
+        {
+          "id": "news18-marathi",
+          "name": "News18 मराठी",
+          "feed": "https://marathi.news18.com/commonfeeds/v1/mar/rss/latest.xml",
+          "homepage": "https://marathi.news18.com",
+          "accent": "#d62828"
+        },
+        {
+          "id": "pudhari",
+          "name": "पुढारी",
+          "feed": "https://www.pudhari.news/feed/",
+          "homepage": "https://www.pudhari.news",
+          "accent": "#b4371f"
+        },
+        {
+          "id": "tv9-marathi",
+          "name": "TV9 मराठी",
+          "feed": "https://tv9marathi.com/feed/",
+          "homepage": "https://tv9marathi.com",
+          "accent": "#1d4ed8"
+        },
+        {
+          "id": "google-news-marathi",
+          "name": "Google News मराठी",
+          "feed": "https://news.google.com/rss?hl=mr&gl=IN&ceid=IN:mr",
+          "homepage": "https://news.google.com",
+          "accent": "#4285f4",
+          "useDescription": false
+        }
+      ]
+    }
+  }
+}

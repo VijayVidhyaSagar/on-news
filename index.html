@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4efe4">
+  <meta name="description" id="pageDescription" content="ON (Open News Network) is a multilingual news reader that turns live RSS headlines into a listenable daily briefing.">
+  <title>ON — Open News Network</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#stories" data-i18n="skip">Skip to stories</a>
+
+  <div class="page-grain" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" data-i18n-aria="brandHome" aria-label="ON home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </span>
+        <span class="brand-word">
+          <span class="brand-name">ON</span>
+          <span class="brand-sub" data-i18n="brandTagline">Open News Network</span>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <span class="feed-status" id="feedStatus">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="feedStatusText">Connecting to live feeds</span>
+        </span>
+
+        <a class="studio-link" href="studio.html" data-i18n-aria="studioLink" aria-label="ON Studio">
+          <span class="studio-link-dot" aria-hidden="true"></span>
+          <span data-i18n="studioLink">ON Studio</span>
+        </a>
+
+        <div class="language-switch" id="languageSwitch">
+          <button
+            type="button"
+            class="lang-toggle"
+            id="langToggle"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            data-i18n-aria="chooseLanguage"
+            aria-label="Choose news language"
+          >
+            <span class="lang-native" id="langCurrentNative">English</span>
+            <span class="lang-en" id="langCurrentEnglish">English</span>
+            <svg class="icon lang-caret" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </button>
+          <div class="lang-menu" id="langMenu" role="listbox" aria-labelledby="langToggle" hidden></div>
+        </div>
+
+        <button type="button" class="icon-btn theme-btn" id="themeBtn" aria-label="Switch colour theme">
+          <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"></use></svg>
+          <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          <span class="eyebrow-rule" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">Your daily audio briefing</span>
+        </p>
+        <h1 id="heroTitle" class="hero-title" data-i18n-html="heroTitle">
+          News worth<br><em>hearing.</em>
+        </h1>
+        <p class="hero-sub" data-i18n="heroSub">
+          Live headlines from Tamil Nadu, India and the world — gathered from trusted RSS feeds and read aloud, one story at a time.
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" id="heroListenBtn">
+            <span class="btn-icon-wrap">
+              <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+              <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+            </span>
+            <span id="heroListenLabel" data-i18n="listenBriefing">Listen to the briefing</span>
+          </button>
+          <button type="button" class="btn btn-quiet" id="scrollStoriesBtn">
+            <span data-i18n="readHeadlines">Read the headlines</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+          </button>
+        </div>
+        <div class="hero-meta" id="heroMeta">
+          <span class="meta-item"><strong id="metaSources">—</strong> <span data-i18n="sources">sources</span></span>
+          <span class="meta-sep" aria-hidden="true"></span>
+          <span class="meta-item"><strong id="metaStories">—</strong> <span data-i18n="stories">stories</span></span>
+          <span class="meta-sep" aria-hidden="true"></span>
+          <span class="meta-item" id="metaUpdated"><span data-i18n="updating">Updating feed…</span></span>
+        </div>
+      </div>
+
+      <div class="on-air-card" id="onAirCard">
+        <div class="on-air-top">
+          <span class="on-air-live"><span class="live-dot" aria-hidden="true"></span> <span data-i18n="onAir">On air</span></span>
+          <span class="on-air-lang" id="onAirLang">English</span>
+        </div>
+        <div class="anchor-stage" id="anchorStage">
+          <div class="orb-stage anchor-fallback" id="anchorFallback" aria-hidden="true">
+            <span class="orb-ring orb-ring-1"></span>
+            <span class="orb-ring orb-ring-2"></span>
+            <span class="orb-ring orb-ring-3"></span>
+            <span class="orb-core">
+              <span class="orb-eq">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </span>
+          </div>
+          <canvas class="anchor-canvas" id="anchorCanvas" aria-hidden="true" hidden></canvas>
+          <div class="anchor-loader" id="anchorLoader" hidden>
+            <span class="anchor-loader-ring" aria-hidden="true"></span>
+            <span class="anchor-loader-text" id="anchorLoaderText" data-i18n="anchorLoading">Loading anchor…</span>
+          </div>
+          <button type="button" class="anchor-cta" id="anchorCta" hidden>
+            <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+            <span data-i18n="anchorTapToPlay">Tap to hear the anchor</span>
+          </button>
+          <span class="anchor-badge" id="anchorBadge" hidden>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-i18n="anchorBadge">Live anchor</span>
+          </span>
+        </div>
+        <div class="on-air-copy">
+          <span class="on-air-kicker" data-i18n="nowReading">Now reading</span>
+          <p class="on-air-title" id="onAirTitle" data-i18n="playerReady">Press play and the newsroom starts reading.</p>
+          <div class="on-air-foot">
+            <span id="onAirSource">ON Newsroom</span>
+            <span id="onAirQueue">—</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="ticker-wrap" data-i18n-aria="liveStatus" aria-label="Live news status">
+      <div class="ticker container">
+        <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="live">Live</span></span>
+        <div class="ticker-track">
+          <span id="tickerText" data-i18n="tickerLoading">Tuning into the newsroom…</span>
+        </div>
+        <button type="button" class="ticker-refresh" id="refreshBtn" data-i18n-aria="refreshNews" aria-label="Refresh news">
+          <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>
+          <span data-i18n="refresh">Refresh</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="stories container" id="stories" aria-labelledby="latestHeading">
+      <div class="lead-layout">
+        <article class="lead-card" id="leadCard" data-i18n-aria="topStory" aria-label="Top story">
+          <div class="lead-skeleton" id="leadSkeleton" aria-hidden="true">
+            <div class="skeleton skeleton-media"></div>
+            <div class="lead-skeleton-copy">
+              <span class="skeleton skeleton-line short"></span>
+              <span class="skeleton skeleton-line xl"></span>
+              <span class="skeleton skeleton-line xl"></span>
+              <span class="skeleton skeleton-line"></span>
+              <span class="skeleton skeleton-line medium"></span>
+            </div>
+          </div>
+          <div class="lead-content" id="leadContent" hidden></div>
+        </article>
+
+        <aside class="queue-card" aria-labelledby="queueHeading">
+          <div class="queue-head">
+            <div>
+              <p class="eyebrow eyebrow-tight" data-i18n="listenQueue">Listen queue</p>
+              <h2 id="queueHeading" data-i18n="upNext">Up next</h2>
+            </div>
+            <span class="queue-badge" id="queueBadge">0</span>
+          </div>
+          <ol class="queue-list" id="queueList"></ol>
+          <div class="queue-footer">
+            <span class="queue-note" data-i18n="queueNote">Hands-free listening with auto-advance</span>
+            <span class="equalizer-mini" id="queueEqualizer" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          </div>
+        </aside>
+      </div>
+
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow eyebrow-tight" data-i18n="freshFromFeeds">Fresh from the feeds</p>
+          <h2 id="latestHeading" data-i18n="latestStories">Latest stories</h2>
+        </div>
+        <p class="section-count" id="sectionCount">—</p>
+      </div>
+
+      <div class="filter-row">
+        <div class="source-filter" id="sourceFilter" role="group" data-i18n-aria="filterGroup" aria-label="Filter by source"></div>
+        <button type="button" class="filter-scroll" id="filterScroll" data-i18n-aria="scrollSources" aria-label="Scroll sources">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </button>
+      </div>
+
+      <div class="news-grid" id="newsGrid" aria-live="polite"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <span class="empty-mark" aria-hidden="true">ON</span>
+        <h3 data-i18n="emptyTitle">The newsroom is quiet.</h3>
+        <p data-i18n="emptyText">No stories matched this source. Try another feed or refresh.</p>
+        <button type="button" class="btn btn-primary" id="emptyRefreshBtn" data-i18n="refreshFeeds">Refresh feeds</button>
+      </div>
+
+      <div class="load-more-wrap">
+        <button type="button" class="load-more" id="loadMoreBtn" hidden>
+          <span data-i18n="moreStories">More stories</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="sources-section container" aria-labelledby="sourcesHeading">
+      <div class="sources-intro">
+        <p class="eyebrow eyebrow-tight" data-i18n="sourceNetwork">The source network</p>
+        <h2 id="sourcesHeading" data-i18n="voicesBriefing">Voices in the briefing</h2>
+        <p data-i18n="sourcesText">ON reads published RSS summaries directly. Every headline links back to its publisher.</p>
+      </div>
+      <div class="sources-grid" id="sourcesGrid"></div>
+    </section>
+
+    <section class="closing container">
+      <div class="closing-card">
+        <span class="closing-mark" aria-hidden="true">ON</span>
+        <div>
+          <p class="eyebrow eyebrow-tight" data-i18n="forYourEars">Built for your ears</p>
+          <h2 data-i18n="closingTitle">Listen while you do everything else.</h2>
+        </div>
+        <button type="button" class="btn btn-light" id="closingListenBtn">
+          <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+          <span data-i18n="startListening">Start listening</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-small" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
+        <span>ON · Open News Network</span>
+      </div>
+      <p data-i18n="footerNote">A multilingual news reader made with public RSS feeds and your device's speech engine.</p>
+      <p class="footer-fine">
+        <span data-i18n="footerFine">Headlines and summaries remain the property of their publishers.</span>
+        <a class="footer-link" href="studio.html" data-i18n="studioLink">Live studio</a>
+      </p>
+    </div>
+  </footer>
+
+  <div class="player-dock" id="playerDock" role="region" data-i18n-aria="playerRegion" aria-label="ON news audio player">
+    <div class="player-progress" aria-hidden="true"><span id="playerProgress"></span></div>
+    <div class="player-inner">
+      <div class="player-current">
+        <div class="player-wave" id="playerWave" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </div>
+        <div class="player-meta">
+          <span class="player-kicker">
+            <span id="playerStateLabel" data-i18n="ready">Ready</span>
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span id="playerSource">ON Newsroom</span>
+          </span>
+          <strong class="player-title" id="playerTitle" data-i18n="playerIdleTitle">Your briefing is ready</strong>
+        </div>
+      </div>
+
+      <div class="player-controls">
+        <button type="button" class="player-btn" id="prevBtn" data-i18n-aria="previousStory" aria-label="Previous story" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-prev"></use></svg>
+        </button>
+        <button type="button" class="player-btn player-btn-main" id="playBtn" data-i18n-aria="play" aria-label="Play" disabled>
+          <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"></use></svg>
+          <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"></use></svg>
+          <span class="player-loading" aria-hidden="true"></span>
+        </button>
+        <button type="button" class="player-btn" id="nextBtn" data-i18n-aria="nextStory" aria-label="Next story" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-next"></use></svg>
+        </button>
+      </div>
+
+      <div class="player-tools">
+        <div class="player-timing">
+          <span id="playerTime">0:00</span>
+          <span class="timing-sep" aria-hidden="true">/</span>
+          <span id="playerDuration">—</span>
+        </div>
+        <button type="button" class="tool-btn" id="speedBtn" data-i18n-aria="playbackSpeed" aria-label="Playback speed">1×</button>
+        <button type="button" class="tool-btn tool-btn-icon" id="stopBtn" data-i18n-aria="stopReading" aria-label="Stop reading" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>
+        </button>
+        <button type="button" class="tool-btn tool-btn-icon" id="settingsBtn" data-i18n-aria="voiceSettings" aria-label="Voice settings" aria-expanded="false">
+          <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="player-settings" id="playerSettings" hidden>
+      <div class="settings-head">
+        <div>
+          <p class="eyebrow eyebrow-tight" data-i18n="readerSettings">Reader settings</p>
+          <h3 data-i18n="voiceAndPace">Voice &amp; pace</h3>
+        </div>
+        <button type="button" class="icon-btn" id="closeSettingsBtn" data-i18n-aria="closeSettings" aria-label="Close settings">
+          <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+        </button>
+      </div>
+      <div class="settings-grid">
+        <label class="field">
+          <span class="field-label" data-i18n="voice">Voice</span>
+          <select id="voiceSelect"></select>
+        </label>
+        <label class="field">
+          <span class="field-label"><span data-i18n="speed">Speed</span> <output id="speedValue">1×</output></span>
+          <input type="range" id="speedRange" min="0.7" max="1.5" step="0.1" value="1">
+        </label>
+        <label class="switch-field">
+          <span>
+            <span class="field-label" data-i18n="autoNext">Auto-advance</span>
+            <span class="field-help" data-i18n="autoNextHelp">Keep the briefing going</span>
+          </span>
+          <input type="checkbox" id="autoNextToggle" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <button type="button" class="btn btn-outline settings-test" id="testVoiceBtn">
+          <svg class="icon" aria-hidden="true"><use href="#i-volume"></use></svg>
+          <span data-i18n="testVoice">Test voice</span>
+        </button>
+      </div>
+      <p class="settings-hint" id="voiceHint" data-i18n="voiceHint">Voices are provided by your browser and operating system.</p>
+
+      <div class="offline-voice" id="offlineVoicePanel">
+        <div class="offline-voice-copy">
+          <p class="offline-voice-title" data-i18n="offlineVoice">Offline voice (beta)</p>
+          <p class="offline-voice-help" data-i18n="offlineVoiceHelp">
+            Download a neural voice that runs inside this browser. It works without system voices, but the download is large and reading is slower.
+          </p>
+        </div>
+        <div class="offline-voice-actions">
+          <button type="button" class="btn btn-outline offline-voice-btn" id="offlineVoiceBtn">
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"></use></svg>
+            <span id="offlineVoiceBtnLabel" data-i18n="offlineVoiceDownload">Download voice</span>
+          </button>
+          <span class="offline-voice-meta" id="offlineVoiceMeta"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.4v13.2c0 .8.9 1.3 1.6.8l10-6.6c.6-.4.6-1.2 0-1.6l-10-6.6C8.9 4.1 8 4.6 8 5.4Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="4" height="14" rx="1"/><rect x="13.5" y="5" width="4" height="14" rx="1"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5.5a1 1 0 0 1 2 0v13a1 1 0 1 1-2 0v-13Zm2.9 7.3 9.2 6.1c.7.5 1.7 0 1.7-.8V6c0-.8-1-1.3-1.7-.8l-9.2 6c-.6.4-.6 1.2 0 1.6Z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5.5a1 1 0 0 0-2 0v13a1 1 0 1 0 2 0v-13Zm-2.9 7.3-9.2 6.1c-.7.5-1.7 0-1.7-.8V6c0-.8 1-1.3 1.7-.8l9.2 6c.6.4.6 1.2 0 1.6Z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5c0 .6.4 1 1 1h3l4.2 3.4c.7.5 1.8.1 1.8-.8V5.9c0-.9-1.1-1.3-1.8-.8L8 8.5H5c-.6 0-1 .4-1 1Zm12.2-2.3a1 1 0 0 1 1.4.1 6.6 6.6 0 0 1 0 9.4 1 1 0 1 1-1.4-1.4 4.6 4.6 0 0 0 0-6.6 1 1 0 0 1 .1-1.5h-.1Zm2.8-2.8a1 1 0 0 1 1.4 0 10.7 10.7 0 0 1 0 15.2 1 1 0 1 1-1.4-1.4 8.7 8.7 0 0 0 0-12.4 1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.4 9A8 8 0 1 0 20 14h-2a6 6 0 1 1-.5-4H14v2h7V5h-2v4Z"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 7h9a3 3 0 0 1 5.8 0H20v2h-1.2a3 3 0 0 1-5.8 0H4V7Zm0 8h1.2a3 3 0 0 1 5.8 0H20v2h-9a3 3 0 0 1-5.8 0H4v-2Z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.3 5a1 1 0 0 1 1.4 0l4.3 4.3L16.3 5a1 1 0 1 1 1.4 1.4L13.4 10.7l4.3 4.3a1 1 0 0 1-1.4 1.4l-4.3-4.3-4.3 4.3A1 1 0 1 1 6.3 15l4.3-4.3L6.3 6.4a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4a1 1 0 0 1 1 1v12.6l4.3-4.3a1 1 0 1 1 1.4 1.4l-6 6a1 1 0 0 1-1.4 0l-6-6a1 1 0 1 1 1.4-1.4l4.3 4.3V5a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M13.3 5.3a1 1 0 0 1 1.4 0l6 6a1 1 0 0 1 0 1.4l-6 6a1 1 0 0 1-1.4-1.4l4.3-4.3H4a1 1 0 1 1 0-2h13.6l-4.3-4.3a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6.3 9.3a1 1 0 0 1 1.4 0L12 13.6l4.3-4.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 0-1.4Z"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 6a1 1 0 0 0 0 2h7.6L6.3 16.3a1 1 0 1 0 1.4 1.4L16 9.4V17a1 1 0 1 0 2 0V6H7Z"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H6a1 1 0 1 1 0-2h5V6a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0-5a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V5a1 1 0 0 1 1-1Zm0 14.5a1 1 0 0 1 1 1V21a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM5 11h1.5a1 1 0 1 1 0 2H5a1 1 0 1 1 0-2Zm12.5 0H19a1 1 0 1 1 0 2h-1.5a1 1 0 1 1 0-2ZM6.7 5.3a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.5l-1-1a1 1 0 0 1 0-1.5Zm8.2 8.2a1 1 0 0 1 1.4 0l1 1a1 1 0 0 1-1.4 1.5l-1-1a1 1 0 0 1 0-1.5Zm2.4-8.2a1 1 0 0 1 0 1.4l-1 1A1 1 0 0 1 14.8 6.3l1-1a1 1 0 0 1 1.5 0Zm-8.2 8.2a1 1 0 0 1 0 1.4l-1 1a1 1 0 1 1-1.5-1.5l1-1a1 1 0 0 1 1.5 0Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8 8.5 8.5 0 1 0 20.2 14.6Z"/></symbol>
+  </svg>
+
+  <script src="assets/languages.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
