@@ -19,7 +19,12 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
+        with:
+          # Scheduled/dispatched runs can carry a stale github.sha after a
+          # manual upload, force-push, or branch rewrite. Always check out the
+          # current default branch so the snapshot job can still run.
+          ref: ${{ github.event.repository.default_branch }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
