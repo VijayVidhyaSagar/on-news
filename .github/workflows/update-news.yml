@@ -1,9 +1,9 @@
 name: Refresh news snapshots
 
 on:
-  schedule:
+  #schedule:
     # Every 30 minutes. GitHub may delay scheduled runs under load.
-    - cron: '*/30 * * * *'
+    #- cron: '*/30 * * * *'
   workflow_dispatch:
 
 permissions:
